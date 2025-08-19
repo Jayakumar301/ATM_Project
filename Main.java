@@ -1,5 +1,6 @@
 package ATM_Project;
 
+import java.awt.image.ColorConvertOp;
 import java.util.*;
 
 public class Main {
@@ -9,7 +10,6 @@ public class Main {
 	public static int acN;
 
 	public static void main(String[] args) {
-
 		Scanner sc = new Scanner(System.in);
 		System.out.println("Enter Your Bank size:");
 		int size = sc.nextInt();
@@ -18,74 +18,85 @@ public class Main {
 
 		while (true) {
 			System.out.println(ConsoleColors.GREEN + "******** options ********" + ConsoleColors.RESET);
-			System.out.println("1.Admin Users\n2.AccountHolders\n3.Exit\nChoose your Choice");
-			int ch1 = sc.nextInt();
+			System.out.println("1.Admin Users\n2.Existing and New Accounts\n3.Exit\nChoose your Choice");
+			String ch1 = sc.next();
 			switch (ch1) {
-			case 1: {
+			case "1": {
 
 				System.out.println("Enter pin :");
 				int pin = sc.nextInt();
 
-				if (ad.getAdminPin() == pin) {
+				if (Admin.retry != 0) {
+					if (ad.retry_pin(pin)) {
 
-					boolean running = true;
-					while (running) {
-						System.out.println(ConsoleColors.GREEN + "******** options ********" + ConsoleColors.RESET);
-						System.out.println("1.View All Accounts\n2.Delete Account\n3.Exit\nEnter your Option");
-						int choice = sc.nextInt();
+						boolean running = true;
+						while (running) {
+							System.out.println(ConsoleColors.GREEN + "******** options ********" + ConsoleColors.RESET);
+							System.out.println("1.View All Accounts\n2.Delete Account\n3.Exit\nEnter your Option");
+							String choice = sc.next();
 
-						switch (choice) {
-						case 1: {
+							switch (choice) {
+							case "1": {
 
-							ad.viewAllAccounts();
-							break;
-						}
-						case 2: {
-							if (Admin.count > 0) {
-								System.out.println("Enter Account Number:");
-								String Acn = sc.next();
-								ad.deleteAccount(Acn);
+								ad.viewAllAccounts();
 								break;
-							} else {
-								System.out.println(ConsoleColors.RED + "No Accounts to display" + ConsoleColors.RESET);
+							}
+							case "2": {
+								if (Admin.count > 0) {
+									System.out.println("Enter Account Number:");
+									String Acn = sc.next();
+									ad.deleteAccount(Acn);
+									break;
+								} else {
+									System.out.println(
+											ConsoleColors.RED + "No Accounts to display" + ConsoleColors.RESET);
+									break;
+								}
+							}
+
+							case "3": {
+
+								running = false;
 								break;
+							}
+							default:
+								System.out.println(ConsoleColors.YELLOW + "Enter valid option" + ConsoleColors.RESET);
+								break;
+
 							}
 						}
 
-						case 3: {
+					} else {
+						System.out.println(
+								ConsoleColors.RED + " !!!! Pin is Incorrect try again !!!!" + ConsoleColors.RESET);
+						System.out.println(ConsoleColors.YELLOW + "Chances left=" + Admin.retry + ConsoleColors.RESET);
 
-							running = false;
-							break;
-						}
-						default:
-							System.out.println(ConsoleColors.YELLOW + "Enter valid option" + ConsoleColors.RESET);
-							break;
-
-						}
 					}
-
 				} else {
-					System.out.println(ConsoleColors.RED + " !!!! Pin is Incorrect try again by executing again!!!!!"
+					System.out.println(
+							ConsoleColors.RED + "Sorry...! Your retry's are over(Maximum=3)" + ConsoleColors.RESET);
+					System.out.println(ConsoleColors.RED + "Please run again and gain your losted 3 chances"
 							+ ConsoleColors.RESET);
+					System.exit(000);
+					break;
 				}
 
 				break;
-
 			}
 
-			case 2: {
+			case "2": {
 				boolean running = true;
 				while (running) {
 					System.out.println(ConsoleColors.GREEN + "******** options ********" + ConsoleColors.RESET);
 					System.out.println("1.New User\n2.Existing User\n3.exit\nChoose option");
-					int choice = sc.nextInt();
+					String choice = sc.next();
 					switch (choice) {
-					case 1: {
+					case "1": {
 						ad.createAccount();
 						break;
 					}
 
-					case 2: {
+					case "2": {
 
 						if (Admin.count > 0) {
 
@@ -106,36 +117,44 @@ public class Main {
 													+ ConsoleColors.RESET);
 											System.out.println(
 													"1.Withdraw\n2.Deposit\n3.Balance Inquiry\n4.Exit\nChoose your Option");
-											int choice1 = sc.nextInt();
+											String choice1 = sc.next();
 
 											switch (choice1) {
-											case 1: {
+											case "1": {
 
 												System.out.println("Enter amount to Withdraw");
 												double amount = sc.nextDouble();
-												am.withdraw(amount);
+												try {
+													am.withdraw(amount);
+												} catch (InvalidException e) {
+													e.printStackTrace();
+												}
 												break;
 											}
 
-											case 2: {
+											case "2": {
 												System.out.println("Enter amount to Deposit");
 												double amount = sc.nextDouble();
-												am.deposit(amount);
+												try {
+													am.deposit(amount);
+												} catch (Exception e) {
+													e.printStackTrace();
+												}
 												break;
 											}
-											case 3: {
+											case "3": {
 
 												int an2 = (acn.length() / 2);
 												String afn = acn.substring(0, an2);
 												String afnr = afn.replaceAll(".", "x");
 												String an22 = acn.substring(an2, acn.length());
-												System.out.println("Your AccNo:" + ConsoleColors.GREEN + afnr + an22
+												System.out.println("Your AccNo:" + ConsoleColors.BLUE + afnr + an22
 														+ ConsoleColors.RESET);
-												System.out.println("Your balance:" + am.checkBalance());
+												System.out.println("Your balance:" +ConsoleColors.BLUE +am.checkBalance()+ConsoleColors.RESET);
 												break;
 
 											}
-											case 4: {
+											case "4": {
 												run = false;
 												break;
 											}
@@ -154,14 +173,15 @@ public class Main {
 									}
 
 								} else {
-									System.out.println(ConsoleColors.RED + "Invalid Account" + ConsoleColors.RESET);
-
+									System.out.println(ConsoleColors.RED+"Account not found"+ConsoleColors.RESET);
+									
 								}
-
+								
 							}
 
 						} else {
 							System.out.println(ConsoleColors.RED + " No Accounts to Display" + ConsoleColors.RESET);
+							
 
 						}
 
@@ -169,7 +189,7 @@ public class Main {
 
 					}
 
-					case 3: {
+					case "3": {
 						running = false;
 						break;
 					}
@@ -182,7 +202,7 @@ public class Main {
 				break;
 
 			}
-			case 3:
+			case "3":
 				System.out.println(
 						ConsoleColors.GREEN + "*********  Thank you visit Again *************" + ConsoleColors.RESET);
 				System.exit(00);
@@ -192,8 +212,7 @@ public class Main {
 				break;
 			}
 		}
-		
-		
+
 	}
 
 }
