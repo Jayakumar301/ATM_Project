@@ -1,5 +1,6 @@
 package ATM_Project;
 
+@SuppressWarnings("serial")
 public class InvalidException extends Exception {
 	
 	InvalidException(String message)

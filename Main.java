@@ -1,6 +1,7 @@
 package ATM_Project;
 
-import java.awt.image.ColorConvertOp;
+
+import java.io.IOException;
 import java.util.*;
 
 public class Main {
@@ -8,14 +9,16 @@ public class Main {
 	public int count = 0;
 	public static int acI;
 	public static int acN;
-
-	public static void main(String[] args) {
-		Scanner sc = new Scanner(System.in);
+	private static Scanner sc;
+	
+	
+	public static void main(String[] args) throws IOException{
+	   sc = new Scanner(System.in);
 		System.out.println("Enter Your Bank size:");
 		int size = sc.nextInt();
 		Admin ad = new Admin(size);
 		ATM am = new ATM();
-
+		
 		while (true) {
 			System.out.println(ConsoleColors.GREEN + "******** options ********" + ConsoleColors.RESET);
 			System.out.println("1.Admin Users\n2.Existing and New Accounts\n3.Exit\nChoose your Choice");
@@ -49,7 +52,7 @@ public class Main {
 									break;
 								} else {
 									System.out.println(
-											ConsoleColors.RED + "No Accounts to display" + ConsoleColors.RESET);
+											ConsoleColors.RED + "No Accounts to delete" + ConsoleColors.RESET);
 									break;
 								}
 							}
@@ -92,23 +95,42 @@ public class Main {
 					String choice = sc.next();
 					switch (choice) {
 					case "1": {
-						ad.createAccount();
+						
+						try {
+					
+							if(Admin.dir.listFiles().length == 0)
+							{
+								ad.createAccount();
+							}
+							else
+							{
+								ad.ExistingAccountInformation();
+								ad.createAccount();
+							}
+							
+						} catch (Exception e) {
+							e.printStackTrace();
+							//System.out.println("Main switch case create handled");
+						}
 						break;
 					}
 
 					case "2": {
 
-						if (Admin.count > 0) {
-
+						
+						if (Admin.dir.listFiles().length > 0) {
 							System.out.println("Enter Account Number");
 							String acn = sc.next();
+							ad.ExistingAccountInformation();
+							boolean Accountfound=false,pincorrect=false;
 							for (int i = 0; i < Admin.count; i++) {
+								//System.out.println("admin.acc="+Admin.accounts[i].getAccNo()+" acn="+acn);
 								if (Admin.accounts[i].getAccNo().equals(acn)) {
-
+									Accountfound=true;
 									System.out.println("Enter Pin:");
 									int pin = sc.nextInt();
-									if (Admin.accounts[i].getPin() == pin) {
-
+									if (Admin.accounts[i].getPin()==pin) {
+										pincorrect=true;
 										acI = i;
 
 										boolean run = true;
@@ -129,6 +151,7 @@ public class Main {
 												} catch (InvalidException e) {
 													e.printStackTrace();
 												}
+												
 												break;
 											}
 
@@ -165,24 +188,24 @@ public class Main {
 											}
 										}
 
-									} else {
-										System.out.println(ConsoleColors.RED + " Incorrect pin please run again"
-												+ ConsoleColors.RESET);
-										// break;
+									} 
+										 
 
-									}
-
-								} else {
-									System.out.println(ConsoleColors.RED+"Account not found"+ConsoleColors.RESET);
-									
 								}
-								
+
+								} 
+							if(!Accountfound)
+							{
+								System.out.println(ConsoleColors.RED+"!! Account Not found !!!"+ConsoleColors.RESET);
+							}
+							
+							if(!pincorrect)
+							{
+								System.out.println(ConsoleColors.RED+"!! Pin is incorrect !!!"+ConsoleColors.RESET);
 							}
 
 						} else {
-							System.out.println(ConsoleColors.RED + " No Accounts to Display" + ConsoleColors.RESET);
-							
-
+							System.out.println(ConsoleColors.RED + "!!! No Accounts to Display !!!" + ConsoleColors.RESET);
 						}
 
 						break;
@@ -212,7 +235,7 @@ public class Main {
 				break;
 			}
 		}
-
+		
 	}
 
 }

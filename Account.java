@@ -81,9 +81,18 @@ public class Account {
 		}
 
 	}
+	
+	
+	
 
-	public String toString() {
-		return "Name:" +ConsoleColors.BLUE+ getUsername() +ConsoleColors.RESET+ "\nLocation:" +ConsoleColors.BLUE+ getLocation() +ConsoleColors.RESET+ "\nAccountNumber:" +ConsoleColors.BLUE+ getAccNo() +ConsoleColors.RESET+ "\nPin:"+ConsoleColors.BLUE+ getPin() +ConsoleColors.RESET+ "\nInitial Balance:" +ConsoleColors.BLUE+ getInitialBalance() +ConsoleColors.RESET+ "\n";
+	public String tostring() {
+		return "Name:"+ConsoleColors.BLUE+ getUsername() +ConsoleColors.RESET+ "\nLocation:" +ConsoleColors.BLUE+ getLocation() +ConsoleColors.RESET+ "\nAccountNumber:" +ConsoleColors.BLUE+ getAccNo() +ConsoleColors.RESET+ "\nPin:"+ConsoleColors.BLUE+ getPin() +ConsoleColors.RESET+ "\nInitial Balance:" +ConsoleColors.BLUE+ getInitialBalance() +ConsoleColors.RESET+ "\n";
+	}
+	
+	public String toString()
+	{
+		return "Name:"+getUsername()+ "\nLocation:"+getLocation() +"\nAccountNumber:" + getAccNo() + "\nPin:"+ getPin() + "\nInitial Balance:" + getInitialBalance() +"\n";
+		
 	}
 
 }
